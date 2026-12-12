@@ -224,6 +224,103 @@ function MarketTicker() {
   );
 }
 
+const tradeFlowSteps = [
+  {
+    verb: "OPEN",
+    object: "THE TRADE",
+    description: "Scan the market. Define an entry. Place the order.",
+    command: 'order.open("XAUUSD", "BUY", 0.10)',
+    label: "OPEN POSITION",
+    state: "ORDER FILLED"
+  },
+  {
+    verb: "PROTECT",
+    object: "THE RISK",
+    description: "Set protection and keep exposure within plan.",
+    command: 'risk.attach_stop_loss("XAUUSD")',
+    label: "SET PROTECTION",
+    state: "STOP LOSS SET"
+  },
+  {
+    verb: "MANAGE",
+    object: "THE POSITION",
+    description: "Monitor the move and adjust protection with discipline.",
+    command: "position.manage_trailing_stop()",
+    label: "MANAGE POSITION",
+    state: "TRAILING ACTIVE"
+  },
+  {
+    verb: "CLOSE",
+    object: "THE TRADE",
+    description: "Exit the position and record the completed trade.",
+    command: 'order.close("XAUUSD"); journal.save()',
+    label: "CLOSE POSITION",
+    state: "TRADE RECORDED"
+  }
+];
+
+function TradeSequence() {
+  const [activeStep, setActiveStep] = useState(0);
+  const step = tradeFlowSteps[activeStep];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => {
+      setActiveStep((current) => (current + 1) % tradeFlowSteps.length);
+    }, 3000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="trade-sequence" aria-label="Animated illustration of a trade from opening to closing. This is a simulated visual sequence.">
+      <div className="trade-sequence-head">
+        <span><i className="live-indicator" /> TRADE EXECUTION FLOW</span>
+        <span className="trade-sequence-demo">SIMULATED · NOT LIVE TRADING</span>
+      </div>
+
+      <div className="trade-sequence-main">
+        <div className="trade-sequence-counter">
+          <small>STEP</small>
+          <strong>0{activeStep + 1}<span>/04</span></strong>
+        </div>
+        <div className="trade-sequence-copy">
+          <small className="trade-sequence-kicker">THE PROCESS, IN MOTION</small>
+          <h2 key={step.verb} className="trade-sequence-title">
+            <span>{step.verb}</span>
+            <em>{step.object}</em>
+          </h2>
+          <p key={step.description} className="trade-sequence-description">{step.description}</p>
+        </div>
+      </div>
+
+      <div className="trade-sequence-command">
+        <span className="trade-sequence-prompt">AFRI / EXEC</span>
+        <code key={step.command}>{step.command}</code>
+        <i className="trade-sequence-cursor" />
+      </div>
+
+      <div className="trade-sequence-steps">
+        {tradeFlowSteps.map((item, index) => (
+          <div className={`trade-sequence-step${index === activeStep ? " is-active" : ""}${index < activeStep ? " is-complete" : ""}`} key={item.label}>
+            <span className="trade-sequence-step-number">0{index + 1}</span>
+            <span className="trade-sequence-step-label">{item.label}</span>
+            <span className="trade-sequence-step-state">{index < activeStep ? "DONE" : index === activeStep ? item.state : "QUEUED"}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="trade-sequence-progress" aria-hidden="true">
+        <span style={{ width: `${((activeStep + 1) / tradeFlowSteps.length) * 100}%` }} />
+      </div>
+
+      <div className="trade-sequence-footer">
+        <span>XAUUSD / GOLD</span>
+        <span>OPEN <i>→</i> PROTECT <i>→</i> MANAGE <i>→</i> CLOSE</span>
+      </div>
+    </div>
+  );
+}
+
 function MarketShowcase({
   selectedCountry,
   onSelectCountry
@@ -277,56 +374,10 @@ function MarketShowcase({
         </div>
       ))}
 
-      <div className="showcase-device-stage" aria-hidden="true">
-        <div className="showcase-device-aura" />
-        <div className="showcase-phone">
-          <div className="showcase-phone-screen">
-            <div className="showcase-phone-status"><span>AFRI FUNDED</span><span>● ● ●</span></div>
-            <div className="showcase-phone-heading">
-              <small>MARKET WATCH · PREVIEW</small>
-              <strong>XAUUSD</strong>
-              <span>GOLD / US DOLLAR</span>
-            </div>
-            <div className="showcase-phone-chart">
-              <svg viewBox="0 0 260 112" role="presentation">
-                <defs>
-                  <linearGradient id="phoneChartFill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#d8b14f" stopOpacity=".32" />
-                    <stop offset="100%" stopColor="#d8b14f" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 85 L18 78 L34 82 L49 61 L65 68 L82 49 L99 57 L115 35 L132 46 L149 29 L166 42 L183 25 L201 34 L218 15 L238 24 L260 7 L260 112 L0 112 Z" fill="url(#phoneChartFill)" />
-                <path d="M0 85 L18 78 L34 82 L49 61 L65 68 L82 49 L99 57 L115 35 L132 46 L149 29 L166 42 L183 25 L201 34 L218 15 L238 24 L260 7" fill="none" stroke="#e4c36c" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M0 99 H260 M0 64 H260 M0 29 H260" stroke="rgba(255,255,255,.09)" strokeDasharray="3 5" />
-                <circle cx="260" cy="7" r="4" fill="#36bd7a" />
-              </svg>
-            </div>
-            <div className="showcase-phone-data">
-              <div><small>INSTRUMENT</small><b>METALS</b></div>
-              <div><small>PLATFORM</small><b>MT5 · PLANNED</b></div>
-            </div>
-            <div className="showcase-phone-watchlist">
-              <span><i className="watch-dot watch-gold" /> XAUUSD <small>GOLD</small></span>
-              <span><i className="watch-dot watch-green" /> GBPUSD <small>FOREX</small></span>
-              <span><i className="watch-dot watch-blue" /> BTCUSD <small>CRYPTO</small></span>
-            </div>
-            <div className="showcase-phone-nav"><span>OVERVIEW</span><span>MARKETS</span><span>PROFILE</span></div>
-          </div>
-        </div>
-        <div className="showcase-floating-card showcase-card-risk">
-          <span className="showcase-card-icon"><ShieldCheck size={14} /></span>
-          <b>RISK MONITOR</b>
-          <small>Built around clear rules</small>
-        </div>
-        <div className="showcase-floating-card showcase-card-markets">
-          <span className="showcase-card-icon"><Activity size={14} /></span>
-          <b>GLOBAL MARKETS</b>
-          <small>Forex · Metals · Indices</small>
-        </div>
-      </div>
+      <TradeSequence />
 
       <div className="market-showcase-top">
-        <span><i className="live-indicator" /> AFRI FUNDED · MARKET SPOTLIGHT</span>
+        <span><i className="live-indicator" /> AFRI FUNDED · THREE HOME MARKETS</span>
         <strong>0{activeIndex + 1} / 03</strong>
       </div>
 
@@ -486,20 +537,7 @@ export default function HomePage() {
               <div><strong>Rooted in Africa.</strong><small>Designed for three home markets.</small></div>
             </div>
           </div>
-          <div
-            className="hero-visual hero-visual-immersive"
-            onPointerMove={(event) => {
-              const bounds = event.currentTarget.getBoundingClientRect();
-              const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-              const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-              event.currentTarget.style.setProperty("--pointer-x", `${x * 18}px`);
-              event.currentTarget.style.setProperty("--pointer-y", `${y * 14}px`);
-            }}
-            onPointerLeave={(event) => {
-              event.currentTarget.style.setProperty("--pointer-x", "0px");
-              event.currentTarget.style.setProperty("--pointer-y", "0px");
-            }}
-          >
+          <div className="hero-visual hero-visual-immersive">
             <div className="hero-3d-scene" aria-hidden="true">
               <div className="scene-aura scene-aura-gold" />
               <div className="scene-aura scene-aura-green" />
@@ -525,11 +563,6 @@ export default function HomePage() {
               </div>
             </div>
             <MarketShowcase selectedCountry={country} onSelectCountry={selectCountry} />
-            <div className="visual-bottom-card">
-              <div className="visual-card-icon"><Globe2 size={19} /></div>
-              <div><small>ONE PLATFORM</small><strong>Three African markets</strong></div>
-              <div className="visual-card-arrow"><ArrowUpRight size={18} /></div>
-            </div>
           </div>
         </div>
         <div className="hero-footer page-container">
