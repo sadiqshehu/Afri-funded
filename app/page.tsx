@@ -210,6 +210,32 @@ export default function HomePage() {
     window.localStorage.setItem("afri-funded-theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    const selectors = [
+      ".section-heading", ".market-card", ".programme-card", ".journey-step",
+      ".difference-card", ".rules-copy", ".calculator-card", ".dashboard-copy",
+      ".dashboard-mock", ".rewards-panel", ".community-card", ".faq-item", ".final-cta"
+    ];
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(selectors.join(",")));
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("motion-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("motion-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    elements.forEach((element) => {
+      element.classList.add("motion-reveal");
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const selectCountry = (code: CountryCode) => {
     setCountry(code);
     setMenuCountryOpen(false);
@@ -277,9 +303,12 @@ export default function HomePage() {
         <div className="hero-inner page-container">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-star"><Sparkles size={13} /></span> THE HOME OF AFRICAN TRADING AMBITION</div>
-            <h1>Africa&apos;s talent.<br /><em>Global ambition.</em></h1>
+            <h1 className="hero-title">
+              <span>FUNDING AFRICA&apos;S</span>
+              <em>TRADING TALENT</em>
+            </h1>
             <p className="hero-lede">
-              A new kind of trading platform, built around Africa&apos;s ambition. Discover structured trading programmes, transparent standards and a technology-led experience designed for traders across the continent.
+              A Pan-African proprietary trading experience built to unlock opportunity, elevate discipline and connect ambitious traders to a world of possibilities.
             </p>
             <div className="hero-actions">
               <a className="button button-gold" href="#programmes">Explore programmes <ArrowUpRight size={17} /></a>
@@ -290,7 +319,44 @@ export default function HomePage() {
               <div><strong>Rooted in Africa.</strong><small>Designed for three home markets.</small></div>
             </div>
           </div>
-          <div className="hero-visual">
+          <div
+            className="hero-visual hero-visual-immersive"
+            onPointerMove={(event) => {
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+              const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+              event.currentTarget.style.setProperty("--pointer-x", `${x * 18}px`);
+              event.currentTarget.style.setProperty("--pointer-y", `${y * 14}px`);
+            }}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.setProperty("--pointer-x", "0px");
+              event.currentTarget.style.setProperty("--pointer-y", "0px");
+            }}
+          >
+            <div className="hero-3d-scene" aria-hidden="true">
+              <div className="scene-aura scene-aura-gold" />
+              <div className="scene-aura scene-aura-green" />
+              <div className="scene-orbit scene-orbit-one"><span className="orbit-beacon beacon-gold" /></div>
+              <div className="scene-orbit scene-orbit-two"><span className="orbit-beacon beacon-green" /></div>
+              <div className="scene-cube cube-gold">
+                <span className="cube-face cube-front" /><span className="cube-face cube-back" />
+                <span className="cube-face cube-right" /><span className="cube-face cube-left" />
+                <span className="cube-face cube-top" /><span className="cube-face cube-bottom" />
+              </div>
+              <div className="scene-cube cube-blue">
+                <span className="cube-face cube-front" /><span className="cube-face cube-back" />
+                <span className="cube-face cube-right" /><span className="cube-face cube-left" />
+                <span className="cube-face cube-top" /><span className="cube-face cube-bottom" />
+              </div>
+              <div className="scene-sphere sphere-gold" />
+              <div className="scene-sphere sphere-green" />
+              <div className="scene-light-beam" />
+              <div className="scene-data-chip chip-market"><span className="live-indicator" /><b>3 MARKETS</b><small>ONE AFRICAN VISION</small></div>
+              <div className="scene-data-chip chip-tech"><Activity size={12} /><b>SMARTER BY DESIGN</b></div>
+              <div className="scene-particles">
+                <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+              </div>
+            </div>
             <div className="visual-topline"><span className="live-indicator" /> A PAN-AFRICAN VISION <span className="visual-topline-right">01 / 03</span></div>
             <AfricaArtwork />
             <div className="visual-bottom-card">
