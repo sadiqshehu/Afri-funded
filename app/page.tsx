@@ -1,0 +1,544 @@
+ "use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  BookOpen,
+  Check,
+  ChevronDown,
+  CircleDollarSign,
+  CircleHelp,
+  Compass,
+  Globe2,
+  GraduationCap,
+  Layers,
+  LockKeyhole,
+  MapPin,
+  Menu,
+  Moon,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Target,
+  TrendingUp,
+  Trophy,
+  Users,
+  Wallet,
+  X,
+  Zap
+} from "lucide-react";
+
+type CountryCode = "NG" | "GH" | "ZA";
+type Theme = "dark" | "light";
+
+const markets: {
+  code: CountryCode;
+  name: string;
+  currency: string;
+  symbol: string;
+  flag: string;
+  description: string;
+}[] = [
+  {
+    code: "NG",
+    name: "Nigeria",
+    currency: "NGN",
+    symbol: "₦",
+    flag: "🇳🇬",
+    description: "Nigerian Naira"
+  },
+  {
+    code: "GH",
+    name: "Ghana",
+    currency: "GHS",
+    symbol: "GH₵",
+    flag: "🇬🇭",
+    description: "Ghanaian Cedi"
+  },
+  {
+    code: "ZA",
+    name: "South Africa",
+    currency: "ZAR",
+    symbol: "R",
+    flag: "🇿🇦",
+    description: "South African Rand"
+  }
+];
+
+const navItems = [
+  ["Home", "#home"],
+  ["Programmes", "#programmes"],
+  ["How it works", "#how-it-works"],
+  ["Trading rules", "#rules"],
+  ["Rewards", "#rewards"],
+  ["Leaderboard", "#leaderboard"],
+  ["Academy", "#academy"]
+];
+
+const faqs = [
+  {
+    q: "What is Afri Funded?",
+    a: "Afri Funded is being developed as a Pan-African proprietary trading platform offering structured trading programmes and performance-based reward opportunities. Programme terms and the operating model will be published before applications open."
+  },
+  {
+    q: "Which countries will Afri Funded serve?",
+    a: "The initial markets are Nigeria, Ghana and South Africa, with programme pricing and account denomination designed separately for NGN, GHS and ZAR."
+  },
+  {
+    q: "Will Afri Funded support MetaTrader 5?",
+    a: "MetaTrader 5 is the intended primary trading platform, subject to final broker and server integration. Supported platforms and instruments will be confirmed before launch."
+  },
+  {
+    q: "Are the evaluation accounts live or simulated?",
+    a: "The final operating model will clearly distinguish simulated evaluation accounts, any simulated funded stage and any live trading arrangements. The applicable agreement will explain the exact structure."
+  },
+  {
+    q: "When will programme prices and rules be available?",
+    a: "Prices, account sizes and programme-specific trading rules are being configured. They will be displayed transparently before a trader can purchase a programme."
+  }
+];
+
+function Logo({ compact = false }: { compact?: boolean }) {
+  return (
+    <a className={"brand" + (compact ? " brand-compact" : "")} href="#home" aria-label="Afri Funded home">
+      <span className="brand-mark">
+        <img src="/afri-mark.webp" alt="" />
+      </span>
+      <span className="brand-copy">
+        <span className="brand-name"><b>AFRI</b><strong>FUNDED</strong></span>
+        {!compact && <span className="brand-tagline">FUNDING AFRICA&apos;S TRADING TALENT</span>}
+      </span>
+    </a>
+  );
+}
+
+function AfricaArtwork() {
+  return (
+    <div className="africa-art" aria-hidden="true">
+      <div className="art-orbit orbit-one" />
+      <div className="art-orbit orbit-two" />
+      <div className="art-grid" />
+      <svg className="africa-map" viewBox="0 0 620 610" role="img">
+        <defs>
+          <linearGradient id="continentFill" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor="#164a75" />
+            <stop offset="58%" stopColor="#0b2b49" />
+            <stop offset="100%" stopColor="#071a2e" />
+          </linearGradient>
+          <linearGradient id="goldTrail" x1="0" x2="1">
+            <stop offset="0%" stopColor="#16864c" />
+            <stop offset="42%" stopColor="#b98a25" />
+            <stop offset="100%" stopColor="#f4d36d" />
+          </linearGradient>
+          <pattern id="textile" width="34" height="34" patternUnits="userSpaceOnUse">
+            <path d="M17 2 31 17 17 32 3 17Z" fill="none" stroke="#d5ad50" strokeWidth="1" opacity=".22" />
+            <path d="M17 9 24 17 17 25 10 17Z" fill="none" stroke="#2d9b61" strokeWidth="1" opacity=".22" />
+          </pattern>
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="9" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <path
+          className="continent-shadow"
+          d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z"
+          fill="url(#continentFill)"
+          stroke="#d5ad50"
+          strokeOpacity=".35"
+          strokeWidth="2"
+        />
+        <path
+          d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z"
+          fill="url(#textile)"
+          opacity=".95"
+        />
+        <path
+          d="M88 424 C 205 466, 294 414, 360 326 S 472 188, 548 78"
+          fill="none"
+          stroke="url(#goldTrail)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          filter="url(#softGlow)"
+          className="gold-flight"
+        />
+        <path d="M538 80 565 59 556 94Z" fill="#e7bf54" />
+        <g className="map-pin pin-ng">
+          <circle r="11" fill="#d7ad48" opacity=".25" />
+          <circle r="4.5" fill="#f1cf70" />
+        </g>
+        <g className="map-pin pin-gh">
+          <circle r="11" fill="#2da563" opacity=".25" />
+          <circle r="4.5" fill="#4dd18a" />
+        </g>
+        <g className="map-pin pin-za">
+          <circle r="11" fill="#d7ad48" opacity=".25" />
+          <circle r="4.5" fill="#f1cf70" />
+        </g>
+      </svg>
+      <div className="art-label label-west"><span /> WEST AFRICA</div>
+      <div className="art-label label-south"><span /> SOUTH AFRICA</div>
+      <div className="art-caption"><span className="caption-line" /> THREE MARKETS. ONE AMBITION.</div>
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [country, setCountry] = useState<CountryCode>("NG");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountAmount, setAccountAmount] = useState("1000000");
+  const [riskPercent, setRiskPercent] = useState(5);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [menuCountryOpen, setMenuCountryOpen] = useState(false);
+
+  const activeMarket = markets.find((market) => market.code === country) ?? markets[0];
+  const calculatedRisk = useMemo(() => {
+    const amount = Number(accountAmount);
+    return Number.isFinite(amount) && amount > 0 ? (amount * riskPercent) / 100 : 0;
+  }, [accountAmount, riskPercent]);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("afri-funded-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("afri-funded-theme", theme);
+  }, [theme]);
+
+  const selectCountry = (code: CountryCode) => {
+    setCountry(code);
+    setMenuCountryOpen(false);
+  };
+
+  return (
+    <main id="home" className="site-shell">
+      <div className="announcement">
+        <span className="announcement-dot" />
+        BUILT FOR AFRICA&apos;S NEXT GENERATION OF TRADERS
+        <span className="announcement-divider" />
+        <span>NGN <i>·</i> GHS <i>·</i> ZAR</span>
+      </div>
+
+      <header className="site-header">
+        <div className="header-inner">
+          <Logo />
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navItems.map(([label, href]) => (
+              <a key={label} href={href}>{label}</a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <div className="country-control">
+              <button className="country-trigger" onClick={() => setMenuCountryOpen(!menuCountryOpen)} aria-expanded={menuCountryOpen}>
+                <span>{activeMarket.flag}</span>
+                <span>{activeMarket.currency}</span>
+                <ChevronDown size={14} />
+              </button>
+              {menuCountryOpen && (
+                <div className="country-menu">
+                  {markets.map((market) => (
+                    <button key={market.code} onClick={() => selectCountry(market.code)} className={country === market.code ? "selected" : ""}>
+                      <span>{market.flag}</span>
+                      <span><b>{market.name}</b><small>{market.currency} · {market.description}</small></span>
+                      {country === market.code && <Check size={15} />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light mode" : "Dark mode"}>
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <a className="login-link" href="#portal">Log in</a>
+            <a className="button button-gold button-small header-cta" href="#programmes">Start challenge <ArrowUpRight size={15} /></a>
+            <button className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>
+              {mobileOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+        {mobileOpen && (
+          <div className="mobile-nav">
+            {navItems.map(([label, href]) => (
+              <a key={label} href={href} onClick={() => setMobileOpen(false)}>{label}<ArrowUpRight size={15} /></a>
+            ))}
+            <a className="button button-gold" href="#programmes" onClick={() => setMobileOpen(false)}>Start challenge <ArrowRight size={16} /></a>
+          </div>
+        )}
+      </header>
+
+      <section className="hero-section">
+        <div className="hero-background-glow" />
+        <div className="hero-pattern" />
+        <div className="hero-inner page-container">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="eyebrow-star"><Sparkles size={13} /></span> THE HOME OF AFRICAN TRADING AMBITION</div>
+            <h1>Africa&apos;s talent.<br /><em>Global ambition.</em></h1>
+            <p className="hero-lede">
+              A new kind of trading platform, built around Africa&apos;s ambition. Discover structured trading programmes, transparent standards and a technology-led experience designed for traders across the continent.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-gold" href="#programmes">Explore programmes <ArrowUpRight size={17} /></a>
+              <a className="button button-ghost" href="#how-it-works"><span className="play-mark">▶</span> How it works</a>
+            </div>
+            <div className="hero-proof">
+              <div className="proof-avatars"><span>🇳🇬</span><span>🇬🇭</span><span>🇿🇦</span></div>
+              <div><strong>Rooted in Africa.</strong><small>Designed for three home markets.</small></div>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="visual-topline"><span className="live-indicator" /> A PAN-AFRICAN VISION <span className="visual-topline-right">01 / 03</span></div>
+            <AfricaArtwork />
+            <div className="visual-bottom-card">
+              <div className="visual-card-icon"><Globe2 size={19} /></div>
+              <div><small>ONE PLATFORM</small><strong>Three African markets</strong></div>
+              <div className="visual-card-arrow"><ArrowUpRight size={18} /></div>
+            </div>
+            <div className="visual-side-note">AFRI<br />BEYOND<br />BORDERS</div>
+          </div>
+        </div>
+        <div className="hero-footer page-container">
+          <span>01 — OUR VISION</span>
+          <span className="hero-footer-line" />
+          <span>SCROLL TO EXPLORE <span className="scroll-arrow">↓</span></span>
+        </div>
+      </section>
+
+      <section className="intro-strip">
+        <div className="page-container intro-strip-inner">
+          <div><span className="strip-icon"><ShieldCheck size={18} /></span><span><b>Transparent by design</b><small>Clear programme standards</small></span></div>
+          <div><span className="strip-icon"><Globe2 size={18} /></span><span><b>Made for African markets</b><small>NGN · GHS · ZAR</small></span></div>
+          <div><span className="strip-icon"><Activity size={18} /></span><span><b>Technology-led experience</b><small>Built for disciplined trading</small></span></div>
+        </div>
+      </section>
+
+      <section className="section markets-section" id="markets">
+        <div className="page-container">
+          <div className="section-heading heading-split">
+            <div>
+              <span className="section-kicker">OUR FIRST THREE MARKETS</span>
+              <h2>One platform.<br /><em>Three African markets.</em></h2>
+            </div>
+            <p>A connected experience with locally denominated programmes. Select your market to set your preferred currency throughout the experience.</p>
+          </div>
+          <div className="market-grid">
+            {markets.map((market, index) => (
+              <button key={market.code} className={"market-card market-" + market.code.toLowerCase() + (country === market.code ? " active" : "")} onClick={() => selectCountry(market.code)}>
+                <span className="market-index">0{index + 1} / MARKET</span>
+                <span className="market-flag">{market.flag}</span>
+                <span className="market-name">{market.name}</span>
+                <span className="market-currency">{market.currency} <b>{market.symbol}</b></span>
+                <span className="market-description">{market.description}</span>
+                <span className="market-select">{country === market.code ? "Selected market" : "Select market"} <ArrowUpRight size={15} /></span>
+              </button>
+            ))}
+          </div>
+          <div className="market-note"><span className="note-check"><Check size={13} /></span> Your selected market is <b>{activeMarket.name}</b>. Final programme pricing will be configured independently for {activeMarket.currency} before launch.</div>
+        </div>
+      </section>
+
+      <section className="section programmes-section" id="programmes">
+        <div className="page-container">
+          <div className="section-heading centered-heading">
+            <span className="section-kicker">FIND YOUR TRADING PATH</span>
+            <h2>Built around your <em>ambition.</em></h2>
+            <p>Explore the programme formats being developed for the Afri Funded ecosystem. Final availability, account sizes, pricing and rules will be published before sales open.</p>
+          </div>
+          <div className="programme-grid">
+            <article className="programme-card">
+              <div className="programme-top"><span className="programme-number">01</span><span className="programme-label">EVALUATION</span></div>
+              <div className="programme-icon"><Target size={25} /></div>
+              <h3>One-Step<br />Evaluation</h3>
+              <p>A focused evaluation path for traders who prefer a single-stage performance assessment.</p>
+              <div className="programme-divider" />
+              <div className="programme-detail"><span>Structure</span><b>Single-stage format</b></div>
+              <div className="programme-detail"><span>Account sizes</span><b>To be announced</b></div>
+              <div className="programme-detail"><span>Rules & pricing</span><b>Configured before launch</b></div>
+              <a href="#rules" className="programme-link">Explore programme format <ArrowRight size={16} /></a>
+            </article>
+            <article className="programme-card programme-featured">
+              <div className="featured-ribbon">FEATURED FORMAT</div>
+              <div className="programme-top"><span className="programme-number">02</span><span className="programme-label">EVALUATION</span></div>
+              <div className="programme-icon"><Layers size={25} /></div>
+              <h3>Two-Step<br />Evaluation</h3>
+              <p>A structured, two-stage journey designed to assess performance and trading discipline.</p>
+              <div className="programme-divider" />
+              <div className="programme-detail"><span>Structure</span><b>Two-stage format</b></div>
+              <div className="programme-detail"><span>Account sizes</span><b>To be announced</b></div>
+              <div className="programme-detail"><span>Rules & pricing</span><b>Configured before launch</b></div>
+              <a href="#rules" className="programme-link">Explore programme format <ArrowRight size={16} /></a>
+            </article>
+            <article className="programme-card">
+              <div className="programme-top"><span className="programme-number">03</span><span className="programme-label">DIRECT FUNDING</span></div>
+              <div className="programme-icon"><Zap size={25} /></div>
+              <h3>Instant / Direct<br />Funding</h3>
+              <p>A potential direct-access format, subject to the final operating model and risk framework.</p>
+              <div className="programme-divider" />
+              <div className="programme-detail"><span>Structure</span><b>Subject to confirmation</b></div>
+              <div className="programme-detail"><span>Availability</span><b>Not yet confirmed</b></div>
+              <div className="programme-detail"><span>Rules & pricing</span><b>Configured before launch</b></div>
+              <a href="#how-it-works" className="programme-link">Understand the journey <ArrowRight size={16} /></a>
+            </article>
+          </div>
+          <div className="programme-footnote"><LockKeyhole size={14} /> No programme is available for purchase in this preview. Final terms will be visible before checkout.</div>
+        </div>
+      </section>
+
+      <section className="section journey-section" id="how-it-works">
+        <div className="page-container">
+          <div className="section-heading heading-split">
+            <div><span className="section-kicker">A CLEAR PATH FORWARD</span><h2>Your journey.<br /><em>Made simple.</em></h2></div>
+            <p>From choosing a programme to requesting a performance reward, every stage should be understandable, traceable and supported by clear information.</p>
+          </div>
+          <div className="journey-line">
+            {[
+              { n:"01", icon:Compass, title:"Choose your programme", text:"Select a programme format and account configuration that fits your trading approach." },
+              { n:"02", icon:Wallet, title:"Complete your purchase", text:"Review the full terms, local-currency price and supported payment options before checkout." },
+              { n:"03", icon:Activity, title:"Start trading", text:"Receive your account details through a secure channel once payment and provisioning are verified." },
+              { n:"04", icon:Target, title:"Meet the objectives", text:"Work towards the published performance objectives while respecting every risk limit." },
+              { n:"05", icon:Trophy, title:"Become reward-eligible", text:"Complete the applicable checks and request rewards in line with your programme agreement." }
+            ].map((step) => {
+              const Icon = step.icon;
+              return <article className="journey-step" key={step.n}><div className="journey-step-top"><span>{step.n}</span><div className="journey-icon"><Icon size={21} /></div></div><h3>{step.title}</h3><p>{step.text}</p></article>;
+            })}
+          </div>
+          <p className="journey-disclaimer">The final customer journey and reward eligibility will follow Afri Funded&apos;s published programme terms. Evaluation and funded-stage account types will be clearly identified.</p>
+        </div>
+      </section>
+
+      <section className="section difference-section">
+        <div className="page-container">
+          <div className="section-heading centered-heading">
+            <span className="section-kicker">THE AFRI FUNDED DIFFERENCE</span>
+            <h2>African identity.<br /><em>Global standards.</em></h2>
+            <p>More than a trading interface: a connected ecosystem designed around access, transparency and trader development.</p>
+          </div>
+          <div className="difference-grid">
+            {[
+              { icon:Globe2, title:"African accessibility", text:"A local-market experience with independent NGN, GHS and ZAR programme configurations." },
+              { icon:Activity, title:"Technology-led oversight", text:"A platform designed for clear performance views, account monitoring and traceable decisions." },
+              { icon:ShieldCheck, title:"Transparent standards", text:"Programme-specific rules, risk limits and reward conditions presented before purchase." },
+              { icon:CircleDollarSign, title:"Local-currency experience", text:"Currency-aware browsing and checkout designed to prevent pricing and denomination mismatches." },
+              { icon:TrendingUp, title:"Performance insights", text:"A trader workspace planned around progress, risk awareness and useful trading statistics." },
+              { icon:GraduationCap, title:"Trader development", text:"An expanding academy for risk management, trading discipline and platform education." }
+            ].map((item) => {
+              const Icon = item.icon;
+              return <article className="difference-card" key={item.title}><div className="difference-icon"><Icon size={21} /></div><h3>{item.title}</h3><p>{item.text}</p><span className="difference-arrow"><ArrowUpRight size={16} /></span></article>;
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section rules-section" id="rules">
+        <div className="page-container rules-layout">
+          <div className="rules-copy">
+            <span className="section-kicker">CLARITY BEFORE COMMITMENT</span>
+            <h2>Know your limits.<br /><em>Trade with purpose.</em></h2>
+            <p>Trading rules should never be hidden in fine print. Afri Funded is being designed to make programme objectives, drawdown calculations and trading conditions easier to understand before a trader commits.</p>
+            <div className="rules-list">
+              <div><Check size={15} /> Programme-specific objectives</div>
+              <div><Check size={15} /> Daily and maximum drawdown explanations</div>
+              <div><Check size={15} /> Trading-day and holding conditions</div>
+              <div><Check size={15} /> Clear reward eligibility requirements</div>
+            </div>
+            <a className="text-link" href="#faq">Explore common questions <ArrowRight size={16} /></a>
+          </div>
+          <div className="calculator-card">
+            <div className="calculator-heading"><div><span className="section-kicker">ILLUSTRATIVE TOOL</span><h3>Risk limit calculator</h3></div><span className="calculator-chip">DEMO</span></div>
+            <p className="calculator-description">See how a percentage translates into an amount in your selected currency. This is an educational example, not an Afri Funded programme rule.</p>
+            <label className="field-label" htmlFor="account-amount">Example account amount <span>{activeMarket.currency}</span></label>
+            <div className="amount-input-wrap"><span>{activeMarket.symbol}</span><input id="account-amount" inputMode="numeric" value={accountAmount} onChange={(event) => setAccountAmount(event.target.value.replace(/[^0-9]/g, ""))} aria-label="Example account amount" /></div>
+            <div className="range-heading"><label className="field-label" htmlFor="risk-range">Example percentage</label><strong>{riskPercent}%</strong></div>
+            <input id="risk-range" className="risk-range" type="range" min="1" max="20" value={riskPercent} onChange={(event) => setRiskPercent(Number(event.target.value))} />
+            <div className="range-scale"><span>1%</span><span>20%</span></div>
+            <div className="calculated-result"><span>Illustrative amount</span><strong>{activeMarket.symbol}{calculatedRisk.toLocaleString("en-US", { maximumFractionDigits: 2 })}</strong><small>{activeMarket.currency} · Based on your selected example</small></div>
+            <div className="calculator-warning"><ShieldCheck size={15} /> Actual limits will be taken from the selected programme&apos;s published rules.</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section dashboard-section" id="portal">
+        <div className="page-container dashboard-layout">
+          <div className="dashboard-copy">
+            <span className="section-kicker">THE TRADER EXPERIENCE</span>
+            <h2>Your trading.<br /><em>In clear view.</em></h2>
+            <p>The Afri Funded trader portal is planned as one connected workspace for account details, performance, risk awareness, rewards and support.</p>
+            <div className="dashboard-benefits">
+              <div><span><Activity size={17} /></span><div><b>Performance centre</b><small>Equity, balance history and progress.</small></div></div>
+              <div><span><ShieldCheck size={17} /></span><div><b>Risk monitoring</b><small>Programme-specific risk information.</small></div></div>
+              <div><span><Wallet size={17} /></span><div><b>Rewards centre</b><small>Eligibility and request tracking.</small></div></div>
+            </div>
+            <a className="button button-outline" href="#roadmap">Explore platform roadmap <ArrowRight size={16} /></a>
+          </div>
+          <div className="dashboard-mock">
+            <div className="mock-window-bar"><div className="window-dots"><i /><i /><i /></div><span>AFRI FUNDED / TRADER OVERVIEW</span><span className="mock-preview-label">CONCEPT PREVIEW</span></div>
+            <div className="mock-body">
+              <aside className="mock-sidebar"><div className="mock-mini-brand"><span>AF</span><b>AFRI FUNDED</b></div><div className="mock-side-active"><Activity size={14} /> Overview</div><div><Layers size={14} /> My accounts</div><div><TrendingUp size={14} /> Performance</div><div><Wallet size={14} /> Rewards</div><div><Users size={14} /> Referrals</div><div><CircleHelp size={14} /> Support</div><div className="mock-sidebar-bottom"><span /> Secure workspace</div></aside>
+              <div className="mock-content">
+                <div className="mock-welcome"><div><small>TRADER WORKSPACE</small><h3>Good day, Trader</h3><p>Your progress, in one place.</p></div><span className="mock-avatar">AF</span></div>
+                <div className="mock-stats">
+                  <div><small>ACCOUNT BALANCE</small><b>— —</b><span>Awaiting account connection</span></div>
+                  <div><small>EQUITY</small><b>— —</b><span>Live data not connected</span></div>
+                  <div><small>ACCOUNT STATUS</small><b className="mock-status">Preview</b><span>Illustrative interface</span></div>
+                </div>
+                <div className="mock-chart-card"><div className="mock-chart-head"><div><small>PERFORMANCE OVERVIEW</small><b>Account performance</b></div><span>DEMO VIEW</span></div><div className="mock-chart"><div className="chart-y-labels"><i>100</i><i>75</i><i>50</i><i>25</i></div><svg viewBox="0 0 520 150" preserveAspectRatio="none"><defs><linearGradient id="chartArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#cda64b" stopOpacity=".25" /><stop offset="100%" stopColor="#cda64b" stopOpacity="0" /></linearGradient></defs><path d="M0 126 C35 122 38 104 68 110 S105 87 133 96 S171 74 194 84 S235 65 261 71 S302 43 329 56 S365 32 391 43 S425 22 449 31 S486 12 520 16 L520 150 L0 150Z" fill="url(#chartArea)" /><path d="M0 126 C35 122 38 104 68 110 S105 87 133 96 S171 74 194 84 S235 65 261 71 S302 43 329 56 S365 32 391 43 S425 22 449 31 S486 12 520 16" fill="none" stroke="#cda64b" strokeWidth="2.4" /></svg></div><div className="mock-chart-axis"><span>START</span><span>PERFORMANCE DATA WILL APPEAR HERE</span><span>NOW</span></div></div>
+                <div className="mock-bottom-row"><div><small>PROFIT TARGET</small><b>Programme-linked</b><span>Displayed when account is connected</span></div><div><small>DRAWDOWN MONITOR</small><b>Rule-aware</b><span>Calculated by the risk engine</span></div></div>
+              </div>
+            </div>
+            <div className="mock-overlay-note"><Sparkles size={14} /> Illustrative interface — no live trader data</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section rewards-section" id="rewards">
+        <div className="page-container rewards-panel">
+          <div className="rewards-glow" />
+          <div className="rewards-copy"><span className="section-kicker">RECOGNISING DISCIPLINED PERFORMANCE</span><h2>Your performance<br />deserves <em>recognition.</em></h2><p>Reward eligibility, verification and payment status should be easy to understand. The future rewards centre will give traders a clear view of each request, from submission to completion.</p><a className="button button-gold" href="#how-it-works">Understand the process <ArrowRight size={16} /></a></div>
+          <div className="reward-steps"><div className="reward-step"><span className="reward-step-icon"><BadgeCheck size={18} /></span><div><b>Eligibility confirmed</b><small>Programme conditions met</small></div><span className="step-number">01</span></div><div className="reward-step"><span className="reward-step-icon"><LockKeyhole size={18} /></span><div><b>Verification review</b><small>Required checks completed</small></div><span className="step-number">02</span></div><div className="reward-step"><span className="reward-step-icon"><Wallet size={18} /></span><div><b>Payment processing</b><small>Request status visible</small></div><span className="step-number">03</span></div><div className="reward-step"><span className="reward-step-icon"><Check size={18} /></span><div><b>Reward completed</b><small>Verified record in history</small></div><span className="step-number">04</span></div><div className="reward-footnote">Only verified and permissioned reward records will be published.</div></div>
+        </div>
+      </section>
+
+      <section className="section community-section" id="leaderboard">
+        <div className="page-container community-grid">
+          <article className="community-card leaderboard-card"><div className="community-card-top"><span className="section-kicker">THE AFRICAN TRADING COMMUNITY</span><Trophy size={21} /></div><h2>One continent.<br /><em>Many stories.</em></h2><p>A future leaderboard built around verified performance, fair ranking periods and trader-controlled public profiles.</p><div className="leaderboard-preview"><div className="leaderboard-head"><b>LEADERBOARD PREVIEW</b><span>COMING SOON</span></div><div className="leader-row"><span>—</span><span className="leader-flag">🇳🇬</span><span>Trader profile</span><small>Awaiting verified data</small></div><div className="leader-row"><span>—</span><span className="leader-flag">🇬🇭</span><span>Trader profile</span><small>Awaiting verified data</small></div><div className="leader-row"><span>—</span><span className="leader-flag">🇿🇦</span><span>Trader profile</span><small>Awaiting verified data</small></div></div><a className="text-link" href="#roadmap">See what&apos;s being built <ArrowRight size={16} /></a></article>
+          <article className="community-card academy-card" id="academy"><div className="academy-graphic"><div className="academy-orbit" /><div className="academy-book"><BookOpen size={38} /></div><span className="academy-star star-a">✳</span><span className="academy-star star-b">✦</span></div><span className="section-kicker">AFRI FUNDED ACADEMY</span><h2>Learn with purpose.<br /><em>Grow with discipline.</em></h2><p>Trading fundamentals, risk management, psychology and MT5 education—built into a growing learning centre for African traders.</p><a className="text-link" href="#roadmap">Explore the academy roadmap <ArrowRight size={16} /></a></article>
+        </div>
+      </section>
+
+      <section className="section faq-section" id="faq">
+        <div className="page-container faq-layout">
+          <div className="faq-intro"><span className="section-kicker">GOOD QUESTIONS. CLEAR ANSWERS.</span><h2>Let&apos;s make<br /><em>things clear.</em></h2><p>We believe traders should understand the platform, programme terms and operating model before making a decision.</p><a className="text-link" href="mailto:hello@afrifunded.com">Contact the team <ArrowUpRight size={16} /></a></div>
+          <div className="faq-list">
+            {faqs.map((faq, index) => <div className={"faq-item" + (activeFaq === index ? " open" : "")} key={faq.q}><button onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index}><span>{faq.q}</span><span className="faq-toggle">{activeFaq === index ? "−" : "+"}</span></button>{activeFaq === index && <p>{faq.a}</p>}</div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section final-cta-section" id="roadmap">
+        <div className="page-container final-cta">
+          <div className="cta-pattern" />
+          <span className="section-kicker">THE NEXT CHAPTER STARTS HERE</span>
+          <h2>Africa&apos;s talent.<br /><em>Ready for the world.</em></h2>
+          <p>We&apos;re building a trading ecosystem shaped by African ambition and powered by thoughtful technology.</p>
+          <a className="button button-gold" href="#home">Back to the beginning <ArrowUpRight size={17} /></a>
+          <div className="cta-bottom"><span>AFRI FUNDED</span><span>FUNDING AFRICA&apos;S TRADING TALENT</span></div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="page-container footer-main">
+          <div className="footer-brand"><Logo /><p>A Pan-African proprietary trading platform concept for ambitious traders across Nigeria, Ghana and South Africa.</p></div>
+          <div className="footer-column"><b>Explore</b><a href="#programmes">Programmes</a><a href="#how-it-works">How it works</a><a href="#rules">Trading rules</a><a href="#rewards">Rewards</a></div>
+          <div className="footer-column"><b>Discover</b><a href="#leaderboard">Leaderboard</a><a href="#academy">Academy</a><a href="#faq">FAQs</a><a href="mailto:hello@afrifunded.com">Contact</a></div>
+          <div className="footer-column footer-market"><b>Initial markets</b>{markets.map((market) => <button key={market.code} onClick={() => selectCountry(market.code)}>{market.flag} {market.name} <span>{market.currency}</span></button>)}</div>
+        </div>
+        <div className="page-container footer-bottom"><span>© {new Date().getFullYear()} Afri Funded. All rights reserved.</span><span>Designed for Africa. Built for ambition.</span></div>
+        <div className="page-container footer-disclaimer">Afri Funded is a developing platform concept. Programme availability, account structures, pricing, trading rules, payment methods, rewards and platform integrations are subject to confirmation and will be published before launch. Nothing on this preview should be interpreted as an offer of financial services, a guarantee of performance or a representation that live trading infrastructure is connected.</div>
+      </footer>
+    </main>
+  );
+}
