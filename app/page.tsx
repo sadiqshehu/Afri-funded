@@ -142,6 +142,8 @@ function AfricaArtwork() {
             <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
         </defs>
+        <path className="continent-depth continent-depth-back" d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z" transform="translate(0 23)" fill="#020b15" stroke="#d5ad50" strokeOpacity=".16" strokeWidth="2" />
+        <path className="continent-depth continent-depth-mid" d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z" transform="translate(0 12)" fill="#062039" stroke="#16864c" strokeOpacity=".22" strokeWidth="2" />
         <path
           className="continent-shadow"
           d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z"
