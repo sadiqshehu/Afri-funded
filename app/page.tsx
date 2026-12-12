@@ -20,10 +20,8 @@ import {
   LockKeyhole,
   MapPin,
   Menu,
-  Moon,
   ShieldCheck,
   Sparkles,
-  Sun,
   Target,
   TrendingUp,
   Trophy,
@@ -34,7 +32,6 @@ import {
 } from "lucide-react";
 
 type CountryCode = "NG" | "GH" | "ZA";
-type Theme = "dark" | "gold";
 
 const markets: {
   code: CountryCode;
@@ -123,6 +120,110 @@ const marketSlides: { code: CountryCode; name: string; currency: string; flag: s
   { code: "ZA", name: "South Africa", currency: "ZAR", flag: "🇿🇦" }
 ];
 
+type MarketInstrument = {
+  symbol: string;
+  name: string;
+  category: string;
+  tone: "gold" | "green" | "blue";
+};
+
+const instrumentRows: MarketInstrument[][] = [
+  [
+    { symbol: "XAUUSD", name: "Gold / US Dollar", category: "METALS", tone: "gold" },
+    { symbol: "XAGUSD", name: "Silver / US Dollar", category: "METALS", tone: "green" },
+    { symbol: "XAUEUR", name: "Gold / Euro", category: "METALS", tone: "gold" },
+    { symbol: "XPTUSD", name: "Platinum", category: "METALS", tone: "blue" },
+    { symbol: "XPDUSD", name: "Palladium", category: "METALS", tone: "gold" },
+    { symbol: "EURUSD", name: "Euro / US Dollar", category: "FOREX", tone: "blue" },
+    { symbol: "GBPUSD", name: "Pound / US Dollar", category: "FOREX", tone: "green" },
+    { symbol: "USDJPY", name: "US Dollar / Yen", category: "FOREX", tone: "blue" },
+    { symbol: "USDCHF", name: "US Dollar / Swiss Franc", category: "FOREX", tone: "blue" },
+    { symbol: "AUDUSD", name: "Australian Dollar / US Dollar", category: "FOREX", tone: "green" },
+    { symbol: "USDCAD", name: "US Dollar / Canadian Dollar", category: "FOREX", tone: "blue" },
+    { symbol: "NZDUSD", name: "New Zealand Dollar / US Dollar", category: "FOREX", tone: "green" },
+    { symbol: "EURGBP", name: "Euro / Pound", category: "FOREX", tone: "blue" },
+    { symbol: "EURJPY", name: "Euro / Yen", category: "FOREX", tone: "blue" },
+    { symbol: "GBPJPY", name: "Pound / Yen", category: "FOREX", tone: "green" },
+    { symbol: "AUDJPY", name: "Australian Dollar / Yen", category: "FOREX", tone: "green" },
+    { symbol: "EURAUD", name: "Euro / Australian Dollar", category: "FOREX", tone: "blue" },
+    { symbol: "GBPAUD", name: "Pound / Australian Dollar", category: "FOREX", tone: "green" },
+    { symbol: "USDZAR", name: "US Dollar / Rand", category: "FOREX", tone: "green" },
+    { symbol: "EURZAR", name: "Euro / Rand", category: "FOREX", tone: "green" },
+    { symbol: "USDMXN", name: "US Dollar / Mexican Peso", category: "FOREX", tone: "blue" },
+    { symbol: "USDTRY", name: "US Dollar / Turkish Lira", category: "FOREX", tone: "blue" },
+    { symbol: "USDNOK", name: "US Dollar / Norwegian Krone", category: "FOREX", tone: "blue" },
+    { symbol: "USDSEK", name: "US Dollar / Swedish Krona", category: "FOREX", tone: "blue" },
+    { symbol: "USDSGD", name: "US Dollar / Singapore Dollar", category: "FOREX", tone: "blue" },
+    { symbol: "USDCNH", name: "US Dollar / Offshore Yuan", category: "FOREX", tone: "blue" }
+  ],
+  [
+    { symbol: "BTCUSD", name: "Bitcoin / US Dollar", category: "CRYPTO", tone: "gold" },
+    { symbol: "ETHUSD", name: "Ethereum / US Dollar", category: "CRYPTO", tone: "blue" },
+    { symbol: "BTCUSDT", name: "Bitcoin / Tether", category: "CRYPTO", tone: "gold" },
+    { symbol: "ETHBTC", name: "Ethereum / Bitcoin", category: "CRYPTO", tone: "blue" },
+    { symbol: "LTCUSD", name: "Litecoin / US Dollar", category: "CRYPTO", tone: "blue" },
+    { symbol: "XRPUSD", name: "XRP / US Dollar", category: "CRYPTO", tone: "green" },
+    { symbol: "ADAUSD", name: "Cardano / US Dollar", category: "CRYPTO", tone: "blue" },
+    { symbol: "SOLUSD", name: "Solana / US Dollar", category: "CRYPTO", tone: "green" },
+    { symbol: "US30", name: "Wall Street 30", category: "INDICES", tone: "blue" },
+    { symbol: "US500", name: "S&P 500", category: "INDICES", tone: "blue" },
+    { symbol: "USTEC", name: "US Tech 100", category: "INDICES", tone: "blue" },
+    { symbol: "UK100", name: "UK 100", category: "INDICES", tone: "blue" },
+    { symbol: "DE30", name: "Germany 40", category: "INDICES", tone: "blue" },
+    { symbol: "FR40", name: "France 40", category: "INDICES", tone: "blue" },
+    { symbol: "JP225", name: "Japan 225", category: "INDICES", tone: "blue" },
+    { symbol: "AUS200", name: "Australia 200", category: "INDICES", tone: "blue" },
+    { symbol: "HK50", name: "Hong Kong 50", category: "INDICES", tone: "blue" },
+    { symbol: "UKOIL", name: "Brent Crude", category: "ENERGIES", tone: "gold" },
+    { symbol: "USOIL", name: "WTI Crude", category: "ENERGIES", tone: "gold" },
+    { symbol: "XNGUSD", name: "Natural Gas", category: "ENERGIES", tone: "green" },
+    { symbol: "AAPL", name: "Apple", category: "STOCKS", tone: "blue" },
+    { symbol: "TSLA", name: "Tesla", category: "STOCKS", tone: "green" },
+    { symbol: "NVDA", name: "NVIDIA", category: "STOCKS", tone: "green" },
+    { symbol: "AMZN", name: "Amazon", category: "STOCKS", tone: "gold" },
+    { symbol: "META", name: "Meta Platforms", category: "STOCKS", tone: "blue" },
+    { symbol: "MSFT", name: "Microsoft", category: "STOCKS", tone: "blue" }
+  ]
+];
+
+function MarketTicker() {
+  return (
+    <section className="markets-ticker-section" id="instruments" aria-labelledby="instrument-heading">
+      <div className="page-container">
+        <div className="ticker-heading">
+          <div>
+            <span className="section-kicker"><i className="live-indicator" /> MARKET WATCH · INSTRUMENT PREVIEW</span>
+            <h2 id="instrument-heading">A world of markets.<br /><em>One African platform.</em></h2>
+          </div>
+          <p>From major currency pairs and precious metals to indices, energies, stocks and digital assets.</p>
+        </div>
+      </div>
+      <div className="ticker-viewport" aria-label="Illustrative trading instrument symbols">
+        {instrumentRows.map((row, rowIndex) => (
+          <div className={`ticker-lane ticker-lane-${rowIndex + 1}`} key={rowIndex}>
+            <div className="ticker-track">
+              {[...row, ...row].map((instrument, index) => (
+                <div className="instrument-pill" data-tone={instrument.tone} key={`${instrument.symbol}-${index}`} aria-hidden={index >= row.length}>
+                  <span className="instrument-glow" />
+                  <span className="instrument-copy">
+                    <b>{instrument.symbol}</b>
+                    <small>{instrument.name}</small>
+                  </span>
+                  <span className="instrument-category">{instrument.category}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="page-container ticker-footer">
+        <span><i className="ticker-foot-dot" /> Symbol preview only. Final instrument availability will be confirmed against the connected MT5 server.</span>
+        <a href="#programmes">Explore programmes <ArrowUpRight size={14} /></a>
+      </div>
+    </section>
+  );
+}
+
 function MarketShowcase({
   selectedCountry,
   onSelectCountry
@@ -176,6 +277,54 @@ function MarketShowcase({
         </div>
       ))}
 
+      <div className="showcase-device-stage" aria-hidden="true">
+        <div className="showcase-device-aura" />
+        <div className="showcase-phone">
+          <div className="showcase-phone-screen">
+            <div className="showcase-phone-status"><span>AFRI FUNDED</span><span>● ● ●</span></div>
+            <div className="showcase-phone-heading">
+              <small>MARKET WATCH · PREVIEW</small>
+              <strong>XAUUSD</strong>
+              <span>GOLD / US DOLLAR</span>
+            </div>
+            <div className="showcase-phone-chart">
+              <svg viewBox="0 0 260 112" role="presentation">
+                <defs>
+                  <linearGradient id="phoneChartFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stopColor="#d8b14f" stopOpacity=".32" />
+                    <stop offset="100%" stopColor="#d8b14f" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 85 L18 78 L34 82 L49 61 L65 68 L82 49 L99 57 L115 35 L132 46 L149 29 L166 42 L183 25 L201 34 L218 15 L238 24 L260 7 L260 112 L0 112 Z" fill="url(#phoneChartFill)" />
+                <path d="M0 85 L18 78 L34 82 L49 61 L65 68 L82 49 L99 57 L115 35 L132 46 L149 29 L166 42 L183 25 L201 34 L218 15 L238 24 L260 7" fill="none" stroke="#e4c36c" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M0 99 H260 M0 64 H260 M0 29 H260" stroke="rgba(255,255,255,.09)" strokeDasharray="3 5" />
+                <circle cx="260" cy="7" r="4" fill="#36bd7a" />
+              </svg>
+            </div>
+            <div className="showcase-phone-data">
+              <div><small>INSTRUMENT</small><b>METALS</b></div>
+              <div><small>PLATFORM</small><b>MT5 · PLANNED</b></div>
+            </div>
+            <div className="showcase-phone-watchlist">
+              <span><i className="watch-dot watch-gold" /> XAUUSD <small>GOLD</small></span>
+              <span><i className="watch-dot watch-green" /> GBPUSD <small>FOREX</small></span>
+              <span><i className="watch-dot watch-blue" /> BTCUSD <small>CRYPTO</small></span>
+            </div>
+            <div className="showcase-phone-nav"><span>OVERVIEW</span><span>MARKETS</span><span>PROFILE</span></div>
+          </div>
+        </div>
+        <div className="showcase-floating-card showcase-card-risk">
+          <span className="showcase-card-icon"><ShieldCheck size={14} /></span>
+          <b>RISK MONITOR</b>
+          <small>Built around clear rules</small>
+        </div>
+        <div className="showcase-floating-card showcase-card-markets">
+          <span className="showcase-card-icon"><Activity size={14} /></span>
+          <b>GLOBAL MARKETS</b>
+          <small>Forex · Metals · Indices</small>
+        </div>
+      </div>
+
       <div className="market-showcase-top">
         <span><i className="live-indicator" /> AFRI FUNDED · MARKET SPOTLIGHT</span>
         <strong>0{activeIndex + 1} / 03</strong>
@@ -216,7 +365,6 @@ function MarketShowcase({
 }
 
 export default function HomePage() {
-  const [theme, setTheme] = useState<Theme>("dark");
   const [country, setCountry] = useState<CountryCode>("NG");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountAmount, setAccountAmount] = useState("1000000");
@@ -229,17 +377,6 @@ export default function HomePage() {
     const amount = Number(accountAmount);
     return Number.isFinite(amount) && amount > 0 ? (amount * riskPercent) / 100 : 0;
   }, [accountAmount, riskPercent]);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("afri-funded-theme");
-    if (saved === "gold" || saved === "dark") setTheme(saved);
-    else if (saved === "light") setTheme("gold");
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("afri-funded-theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     const selectors = [
@@ -308,9 +445,6 @@ export default function HomePage() {
                 </div>
               )}
             </div>
-            <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "gold" : "dark")} aria-label={theme === "dark" ? "Switch to gold theme" : "Switch to dark theme"} title={theme === "dark" ? "Gold theme" : "Dark theme"}>
-              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
             <a className="login-link" href="#portal">Log in</a>
             <a className="button button-gold button-small header-cta" href="#programmes">Start challenge <ArrowUpRight size={15} /></a>
             <button className="mobile-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>
@@ -412,6 +546,8 @@ export default function HomePage() {
           <div><span className="strip-icon"><Activity size={18} /></span><span><b>Technology-led experience</b><small>Built for disciplined trading</small></span></div>
         </div>
       </section>
+
+      <MarketTicker />
 
       <section className="section markets-section" id="markets">
         <div className="page-container">
