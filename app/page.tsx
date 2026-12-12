@@ -1,6 +1,6 @@
  "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
@@ -9,6 +9,8 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleDollarSign,
   CircleHelp,
   Compass,
@@ -32,7 +34,7 @@ import {
 } from "lucide-react";
 
 type CountryCode = "NG" | "GH" | "ZA";
-type Theme = "dark" | "light";
+type Theme = "dark" | "gold";
 
 const markets: {
   code: CountryCode;
@@ -115,74 +117,100 @@ function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function AfricaArtwork() {
+const marketSlides: { code: CountryCode; name: string; currency: string; flag: string }[] = [
+  { code: "NG", name: "Nigeria", currency: "NGN", flag: "🇳🇬" },
+  { code: "GH", name: "Ghana", currency: "GHS", flag: "🇬🇭" },
+  { code: "ZA", name: "South Africa", currency: "ZAR", flag: "🇿🇦" }
+];
+
+function MarketShowcase({
+  selectedCountry,
+  onSelectCountry
+}: {
+  selectedCountry: CountryCode;
+  onSelectCountry: (code: CountryCode) => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % marketSlides.length);
+    }, 6200);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const selectedIndex = marketSlides.findIndex((slide) => slide.code === selectedCountry);
+    if (selectedIndex >= 0) setActiveIndex(selectedIndex);
+  }, [selectedCountry]);
+
+  const moveSlide = (direction: number) => {
+    setActiveIndex((current) => (current + direction + marketSlides.length) % marketSlides.length);
+  };
+
   return (
-    <div className="africa-art" aria-hidden="true">
-      <div className="art-orbit orbit-one" />
-      <div className="art-orbit orbit-two" />
-      <div className="art-grid" />
-      <svg className="africa-map" viewBox="0 0 620 610" role="img">
-        <defs>
-          <linearGradient id="continentFill" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#164a75" />
-            <stop offset="58%" stopColor="#0b2b49" />
-            <stop offset="100%" stopColor="#071a2e" />
-          </linearGradient>
-          <linearGradient id="goldTrail" x1="0" x2="1">
-            <stop offset="0%" stopColor="#16864c" />
-            <stop offset="42%" stopColor="#b98a25" />
-            <stop offset="100%" stopColor="#f4d36d" />
-          </linearGradient>
-          <pattern id="textile" width="34" height="34" patternUnits="userSpaceOnUse">
-            <path d="M17 2 31 17 17 32 3 17Z" fill="none" stroke="#d5ad50" strokeWidth="1" opacity=".22" />
-            <path d="M17 9 24 17 17 25 10 17Z" fill="none" stroke="#2d9b61" strokeWidth="1" opacity=".22" />
-          </pattern>
-          <filter id="softGlow">
-            <feGaussianBlur stdDeviation="9" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-        <path className="continent-depth continent-depth-back" d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z" transform="translate(0 23)" fill="#020b15" stroke="#d5ad50" strokeOpacity=".16" strokeWidth="2" />
-        <path className="continent-depth continent-depth-mid" d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z" transform="translate(0 12)" fill="#062039" stroke="#16864c" strokeOpacity=".22" strokeWidth="2" />
-        <path
-          className="continent-shadow"
-          d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z"
-          fill="url(#continentFill)"
-          stroke="#d5ad50"
-          strokeOpacity=".35"
-          strokeWidth="2"
-        />
-        <path
-          d="M285 35 346 52 392 92 422 126 479 146 503 181 493 217 525 241 506 276 481 289 467 333 448 358 427 404 405 447 378 476 360 529 332 568 307 535 291 490 268 445 251 397 219 364 197 318 171 291 155 246 165 204 145 177 162 145 201 135 221 94 255 61Z"
-          fill="url(#textile)"
-          opacity=".95"
-        />
-        <path
-          d="M88 424 C 205 466, 294 414, 360 326 S 472 188, 548 78"
-          fill="none"
-          stroke="url(#goldTrail)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          filter="url(#softGlow)"
-          className="gold-flight"
-        />
-        <path d="M538 80 565 59 556 94Z" fill="#e7bf54" />
-        <g className="map-pin pin-ng">
-          <circle r="11" fill="#d7ad48" opacity=".25" />
-          <circle r="4.5" fill="#f1cf70" />
-        </g>
-        <g className="map-pin pin-gh">
-          <circle r="11" fill="#2da563" opacity=".25" />
-          <circle r="4.5" fill="#4dd18a" />
-        </g>
-        <g className="map-pin pin-za">
-          <circle r="11" fill="#d7ad48" opacity=".25" />
-          <circle r="4.5" fill="#f1cf70" />
-        </g>
-      </svg>
-      <div className="art-label label-west"><span /> WEST AFRICA</div>
-      <div className="art-label label-south"><span /> SOUTH AFRICA</div>
-      <div className="art-caption"><span className="caption-line" /> THREE MARKETS. ONE AMBITION.</div>
+    <div
+      className="market-showcase"
+      role="region"
+      aria-label="Afri Funded country showcase. Swipe or use the controls to explore Nigeria, Ghana and South Africa."
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        if (touchStartX.current === null) return;
+        const delta = event.changedTouches[0]?.clientX - touchStartX.current;
+        if (Math.abs(delta) > 42) moveSlide(delta < 0 ? 1 : -1);
+        touchStartX.current = null;
+      }}
+    >
+      {marketSlides.map((slide, index) => (
+        <div
+          key={slide.code}
+          className={`market-slide market-slide-${slide.code.toLowerCase()}${index === activeIndex ? " is-active" : ""}`}
+          aria-hidden={index !== activeIndex}
+        >
+          <div className="market-slide-art" role="img" aria-label={`${slide.name} cultural and cityscape artwork`} />
+          <div className="market-slide-shade" />
+        </div>
+      ))}
+
+      <div className="market-showcase-top">
+        <span><i className="live-indicator" /> AFRI FUNDED · MARKET SPOTLIGHT</span>
+        <strong>0{activeIndex + 1} / 03</strong>
+      </div>
+
+      <div className="market-showcase-controls" aria-label="Market carousel controls">
+        <button type="button" onClick={() => moveSlide(-1)} aria-label="Previous market">
+          <ChevronLeft size={16} />
+        </button>
+        <div className="market-showcase-dots">
+          {marketSlides.map((slide, index) => (
+            <button
+              key={slide.code}
+              type="button"
+              className={index === activeIndex ? "active" : ""}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show ${slide.name}`}
+              aria-pressed={index === activeIndex}
+            />
+          ))}
+        </div>
+        <button type="button" onClick={() => moveSlide(1)} aria-label="Next market">
+          <ChevronRight size={16} />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className="market-showcase-select"
+        onClick={() => onSelectCountry(marketSlides[activeIndex].code)}
+      >
+        {selectedCountry === marketSlides[activeIndex].code ? "CURRENT MARKET" : `SET ${marketSlides[activeIndex].name.toUpperCase()}`}
+        <ArrowUpRight size={13} />
+      </button>
+      <div className="market-showcase-progress" key={activeIndex} />
     </div>
   );
 }
@@ -204,7 +232,8 @@ export default function HomePage() {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("afri-funded-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
+    if (saved === "gold" || saved === "dark") setTheme(saved);
+    else if (saved === "light") setTheme("gold");
   }, []);
 
   useEffect(() => {
@@ -279,7 +308,7 @@ export default function HomePage() {
                 </div>
               )}
             </div>
-            <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Light mode" : "Dark mode"}>
+            <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "gold" : "dark")} aria-label={theme === "dark" ? "Switch to gold theme" : "Switch to dark theme"} title={theme === "dark" ? "Gold theme" : "Dark theme"}>
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
             <a className="login-link" href="#portal">Log in</a>
@@ -306,8 +335,10 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-star"><Sparkles size={13} /></span> THE HOME OF AFRICAN TRADING AMBITION</div>
             <h1 className="hero-title">
-              <span>FUNDING AFRICA&apos;S</span>
-              <em>TRADING TALENT</em>
+              <span>FUNDING</span>
+              <span>AFRICA&apos;S</span>
+              <em>TRADING</em>
+              <em>TALENT</em>
             </h1>
             <p className="hero-lede">
               A Pan-African proprietary trading experience built to unlock opportunity, elevate discipline and connect ambitious traders to a world of possibilities.
@@ -359,14 +390,12 @@ export default function HomePage() {
                 <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
               </div>
             </div>
-            <div className="visual-topline"><span className="live-indicator" /> A PAN-AFRICAN VISION <span className="visual-topline-right">01 / 03</span></div>
-            <AfricaArtwork />
+            <MarketShowcase selectedCountry={country} onSelectCountry={selectCountry} />
             <div className="visual-bottom-card">
               <div className="visual-card-icon"><Globe2 size={19} /></div>
               <div><small>ONE PLATFORM</small><strong>Three African markets</strong></div>
               <div className="visual-card-arrow"><ArrowUpRight size={18} /></div>
             </div>
-            <div className="visual-side-note">AFRI<br />BEYOND<br />BORDERS</div>
           </div>
         </div>
         <div className="hero-footer page-container">
